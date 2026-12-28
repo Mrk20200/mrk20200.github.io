@@ -1,0 +1,13 @@
+- name: "Home"
+  link: "/"
+  section: "home"
+  canhide: true
+- name: "Blog"
+  link: "/blog/"
+  section: "blog"
+- name: "Projects"
+  link: "/projects"
+  section: "projects"
+- name: "Archive"
+  link: "/archive"
+  section: "archive"

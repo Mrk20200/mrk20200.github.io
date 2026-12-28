@@ -1,0 +1,13 @@
+@import url("base.css");
+@import url("navigation.css");
+@import url("content.css");
+
+/* Roboto font declaration */
+@font-face {
+    /* Applies to only this font: "Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)" */
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap; /*  */
+    src: local("Roboto"), url("/assets/roboto/roboto.woff2") format('woff2');
+}

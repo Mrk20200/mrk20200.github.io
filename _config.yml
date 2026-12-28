@@ -1,0 +1,14 @@
+domain: mrk20200.github.io
+url: https://mrk20200.github.io/
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      permalink: /blog/:categories/:year/:month/:day/:title:output_ext # Move posts to /blog
+      section: "blog" # Highlight "Blog" in navbar when in post

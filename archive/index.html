@@ -1,0 +1,175 @@
+---
+title: "Project Archive"
+section: archive
+---
+
+<!-- Page-specific styling -->
+<style>
+    :is(td, th) {
+        &:first-child {
+            text-align: left;
+        }
+        &:last-child {
+            text-align: right;
+            white-space: nowrap;
+        }
+    }
+    h2 span:not(:first-child) {
+        font-weight: normal;
+    }
+    a[data-parts] {
+        font-style: italic;
+    }
+    progress {
+        width: 200px;
+        height: 10px;
+        outline: 1px solid var(--color-fg);
+        outline-offset: 1px;
+        background-color: transparent;
+        &::-webkit-progress-bar {
+            background-color: transparent;
+        }
+        &::-webkit-progress-value {
+            background-color: var(--color-fg);
+        }
+        &::-moz-progress-bar {
+            background-color: var(--color-fg);
+        }
+    }
+</style>
+
+<noscript>
+    <style>
+        a[data-parts] {
+            filter: grayscale(1);
+            pointer-events: none;
+        }
+    </style>
+</noscript>
+
+<header>
+    <h1>Project Archive</h1>
+</header>
+
+<section>
+    <h2>What's this?</h2>
+    <p>
+        This is a small archive of various Scratch projects. Projects that don't have a creator specified are made by me. I only archive projects that get a lot of updates.
+    </p>
+</section>
+
+{% for project in site.data.project-archive %}
+<section>
+    <h2>
+        <span>{{ project.name }}</span>
+        <span>
+            {% if project.author %}by <a href="{{ project.author.link }}">{{ project.author.name }}</a>{% endif %}
+             - <a href="{{ project.latest }}">Latest</a>
+        </span>
+    </h2>
+    {% if project.note %}
+    <p>{{ project.note }}</p>
+    {% endif %}
+    <table>
+        <thead>
+            <th>Version</th>
+            <th>Actions</th>
+        </thead>
+        <tbody>
+            {% for version in project.archives %}
+            <tr>
+                <td>{{ version.label }}{% if version.parts %}*{% endif %}</td>
+                <td>
+                    {% capture url %}https://raw.githubusercontent.com/Mrk20200/scratch-archive/main/{{ version.file | uri_escape }}{% endcapture %}
+                    <a href="https://turbowarp.org/fullscreen?project_url={{ url }}&project_title={{ project.name | uri_escape }}">Open</a> · 
+                    <a href="{{ url }}" {% if version.parts %}data-parts='{{ version.parts | jsonify }}' data-name="{{ version.file }}"{% endif %}>Download</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endfor %}
+
+<section>
+    <h2>License</h2>
+    All projects shared on Scratch before 1/22/2026 are licensed under <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. 
+    However, on that day, the Scratch team updated the Terms of Service to say that projects created or updated past that date are under a more restrictive license, not mentioning the former Creative Commons license at all.
+    However, I consider archives of <em>my</em> projects to still be licensed under CC BY-SA 2.0.
+</section>
+
+<section>
+    <p>
+        <i>*too large to store as a single file on GitHub, requires JavaScript to download. <noscript>Since JavaScript is disabled, the complete SB3 file cannot be downloaded from here. To download its SB3 file, open it using TurboWarp and export it from there.</noscript></i>
+    </p>
+</section>
+
+<dialog closedby="none" id="downloadOverlay">
+    <div></div>
+    <progress value="0" max="2"></progress>
+</dialog>
+
+<!-- Script is only needed for projects that needed to be split into multiple files -->
+<script>
+    document.querySelectorAll("a[data-parts]").forEach(element => {
+        element.dataset.name = `${element.dataset.name.split("/").pop().split(".")[0]}.sb3`;
+        element.href = `#${element.dataset.name}`;
+        element.addEventListener("click", async e => {
+            e.preventDefault();
+            try {
+                await downloadParts(JSON.parse(e.target.dataset.parts), e.target.dataset.name);
+            } catch (error) {
+                alert(error);
+            }
+        });
+    });
+
+    async function downloadParts(parts, filename) {
+        let overlay = document.querySelector("#downloadOverlay");
+        let text = overlay.querySelector("div");
+        let bar = overlay.querySelector("progress");
+
+        text.innerText = "Starting download..."
+        bar.max = 1;
+        bar.value = 0;
+        overlay.showModal();
+
+        let projectData = [];
+        for (const [idx, part] of parts.entries()) {
+            let url = `https://raw.githubusercontent.com/Mrk20200/scratch-archive/main/${part}`;
+            let response = await fetch(url);
+            if (!response.ok) {
+                overlay.close();
+                throw new Error(`Got HTTP code ${response.status} while fetching "${url}"`);
+            }
+
+            let dataReader = response.body.getReader();
+            let contentLength = response.headers.get("Content-Length");
+            bar.max = contentLength * parts.length;
+            bar.value = idx * contentLength;
+            while (true) {
+                const { done, value } = await dataReader.read();
+                if (done) {
+                    break;
+                }
+                projectData.push(value);
+                bar.value += value.length;
+                text.innerText = `Downloading project... (${Math.floor(bar.value / bar.max * 100)}%)`;
+            }
+        }
+
+        bar.value = bar.max;
+        text.innerText = "Finalizing download...";
+        projectData = new Blob(projectData, { type: "application/x.scratch.sb3" });
+        let projectURI = URL.createObjectURL(projectData);
+
+        let anchor = document.createElement("a");
+        anchor.href = projectURI;
+        anchor.download = filename;
+        anchor.click();
+        overlay.close();
+        setTimeout(() => {
+            URL.revokeObjectURL(projectURI);
+        }, 10000);
+    }
+</script>

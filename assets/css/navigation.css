@@ -1,0 +1,59 @@
+:root {
+    --navbar-height: 50px;
+}
+
+main:not(:has(header)) {
+    padding-top: var(--navbar-height);
+}
+
+/* Navigation bar/Header */
+#navbar {
+    background-image: linear-gradient(to top, alpha(from var(--color-bg) / 40%), var(--color-secondary));
+    backdrop-filter: blur(10px);
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    .content {
+        margin: auto;
+        width: var(--content-width);
+        height: var(--navbar-height);
+        display: flex;
+        flex-direction: row;
+        a {
+            color: inherit;
+            display: flex;
+            align-items: center;
+            display: flex;
+            transition: color 0.1s;
+            &:hover {
+                color: color-mix(var(--color-primary), var(--color-fg) 50%);
+            }
+            &:active {
+                color: color-mix(var(--color-primary), var(--color-fg) 10%);
+            }
+        }
+        .logo img {
+            height: 24px;
+            margin-right: 12px;
+            filter: drop-shadow(0 0 2px black);
+        }
+        nav {
+            display: flex;
+            flex-grow: 1;
+            justify-content: flex-end;
+            a {
+                margin-left: 1lh;
+                height: 100%;
+                &.current {
+                    font-weight: bold;
+                }
+            }
+        }
+        @media (max-width: 500px) {
+            .canhide {
+                display: none;
+            }
+        }
+    }
+}

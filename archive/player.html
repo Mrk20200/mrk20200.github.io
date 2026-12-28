@@ -1,0 +1,12 @@
+<html>
+    <head>
+        <style>*{background-color: black;}</style>
+        <script>
+            let query = new URLSearchParams(location.search);
+            let twURL = new URL("https://turbowarp.org/fullscreen");
+            twURL.searchParams.set("project_url", "https://raw.githubusercontent.com/Mrk20200/scratch-archive/main/" + query.get("file"));
+            location.replace(twURL);
+        </script>
+    </head>
+    <body></body>
+</html>

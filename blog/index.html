@@ -1,0 +1,23 @@
+---
+title: "My Blog"
+section: blog
+---
+<header>
+    <h1>My Blog</h1>
+    <div>I post updates here... sometimes</div>
+</header>
+
+<section>
+    <h2>All Posts</h2>
+    <ul>
+        {% for post in site.posts %}
+        <li>
+            <article>
+                <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+                <div>Posted on {{ post.date | date_to_string: "ordinal", "US" }}</div>
+            </article>
+        </li>
+    {% endfor %}
+    </ul>
+
+</section>

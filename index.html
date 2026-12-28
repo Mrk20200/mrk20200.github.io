@@ -1,0 +1,37 @@
+---
+title: "Home"
+section: "home"
+---
+
+<header>
+    <h1>Hello!</h1>
+    <div>Welcome to my website</div>
+</header>
+
+<section>
+    <h2>About me</h2>
+    <p>
+        I'm Mrk20200, someone who got their start in programming from Scratch in 2017. Ever since, I've made a lot of Scratch projects of varying (but overall improving) quality. If you've somehow heard about me before, it's likely from there.
+    </p>
+</section>
+
+<section>
+    <h2>Latest Blog Post</h2>
+    <p>  
+        {% assign lastpost = site.posts.first %}
+        <article>
+            <h3><a href="{{ lastpost.url }}">{{ lastpost.title }}</a></h3>
+            <div>Posted on {{ lastpost.date | date_to_string: "ordinal", "US" }}</div>
+        </article>
+    </p>
+</section>
+
+<section>
+    <h2>My Socials</h2>
+    <p>You can find me at the websites below:</p>
+    <ul>
+        <li>Scratch - <a href="https://scratch.mit.edu/users/Mrk20200/">@Mrk20200</a></li>
+        <li>GitHub - <a href="https://github.com/Mrk20200">@Mrk20200</a></li>
+        <li>YouTube - <a href="https://www.youtube.com/@Mrk20200">@Mrk20200</a> (very inactive)</li>
+    </ul>
+</section>
