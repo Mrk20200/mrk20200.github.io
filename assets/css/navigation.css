@@ -2,7 +2,7 @@
     --navbar-height: 50px;
 }
 
-main:not(:has(header)) {
+main:not(:has(> header)) {
     padding-top: var(--navbar-height);
 }
 

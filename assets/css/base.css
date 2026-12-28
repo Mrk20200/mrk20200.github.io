@@ -24,9 +24,9 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    &:not(:has(footer)) {
+    /* &:not(:has(> footer)) {
         padding-bottom: 1.5lh;
-    }
+    } */
 }
 
 a {
