@@ -21,7 +21,7 @@ section: "home"
         {% assign lastpost = site.posts.first %}
         <article>
             <h3><a href="{{ lastpost.url }}">{{ lastpost.title }}</a></h3>
-            <div>Posted on {{ lastpost.date | date_to_string: "ordinal", "US" }}</div>
+            <div>Posted on {{ lastpost.date | date: "%B %e, %Y" }}</div>
         </article>
     </p>
 </section>

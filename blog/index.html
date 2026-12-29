@@ -14,10 +14,10 @@ section: blog
         <li>
             <article>
                 <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-                <div>Posted on {{ post.date | date_to_string: "ordinal", "US" }}</div>
+                <div>Posted on {{ post.date | date: "%B %e, %Y" }}</div>
             </article>
         </li>
-    {% endfor %}
+        {% endfor %}
     </ul>
 
 </section>
