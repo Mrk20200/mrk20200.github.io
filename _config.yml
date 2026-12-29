@@ -1,6 +1,8 @@
 domain: mrk20200.github.io
 url: https://mrk20200.github.io/
 theme: null # Removes ~1.7 seconds from generation time
+plugins:
+  - jekyll-feed
 defaults:
   - scope:
       path: ""
@@ -17,3 +19,10 @@ defaults:
       path: "assets"
     values:
       layout: "none"
+
+# Only referenced by "jekyll-feed" plugin
+title: "Mrk20200's Blog"
+description: "I post here... sometimes."
+author: 
+  name: "Mrk20200"
+lang: "en-US"
