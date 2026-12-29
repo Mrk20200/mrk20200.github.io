@@ -41,16 +41,18 @@ h3 {
     margin-bottom: 0.25lh;
 }
 
-section img {
-    display: block;
-    max-width: calc(var(--content-width) * 0.75);
-    max-height: calc(var(--content-width) * 0.75);
-    margin:auto;
-    border-radius: 4px;
-    /* Caption styling */
-    & ~ em {
+section figure {
+    img {
         display: block;
+        margin: auto;
+        max-width: 100%;
+        max-height: calc(var(--content-width) * 0.75);
+        border-radius: 6px;
+        box-shadow: 0 0 1px var(--color-fg);
+    }
+    figcaption {
         margin-top: 0.25lh;
         text-align: center;
+        font-style: italic;
     }
 }

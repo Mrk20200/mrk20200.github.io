@@ -4,9 +4,7 @@ title: "Hello, world!"
 
 This website has been completely overhauled! It now runs on [Jekyll](https://jekyllrb.com), a static website generator, meaning that every page on this website now uses the same header, footer, and design! I mainly chose to use it because it's the [officially recommended one for GitHub Pages](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll#:~:text=We%20recommend%20using%20Jekyll%20with%20GitHub%20Pages.). The previous version of this website looked *very* basic and unprofessional:
 
-
-!["My old GitHub pages website, featuring misaligned links, forced light-mode, and use of the system font (which depends on where you're viewing it from)"](/assets/posts/website-v1.png)
-*(its only other page was the readme file with the default styling)*
+{% include figure.html img="/assets/posts/website-v1.png" alt="My old GitHub pages website, featuring misaligned links, forced light-mode, and use of the system font (which depends on where you're viewing it from)" desc="(its only other page was the readme file with the default styling)" %}
 
 ---
 
