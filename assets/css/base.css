@@ -1,6 +1,5 @@
 /* Base styles */
 :root {
-    font-family: "Roboto", sans-serif;
     /* --side-padding: calc((100vw - 600px) / 2); */ /* Never use this hack again */
     --content-width: min(600px, calc(100vw - 50px));
     --color-bg: black;
@@ -17,7 +16,18 @@
     }
 }
 
+/* Roboto font declaration */
+@font-face {
+    /* Font's license is included at "[repository root]/assets/roboto/OFL.txt" */
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/assets/roboto/roboto.woff2") format('woff2');
+}
+
 body {
+    font-family: "Roboto", sans-serif;
     background-color: var(--color-bg);
     color: var(--color-fg);
     margin: 0;

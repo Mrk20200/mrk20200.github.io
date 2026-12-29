@@ -12,3 +12,7 @@ defaults:
       layout: "post"
       permalink: /blog/:categories/:year/:month/:day/:title:output_ext # Move posts to /blog
       section: "blog" # Highlight "Blog" in navbar when in post
+  - scope:
+      path: "assets"
+    values:
+      layout: "none"
