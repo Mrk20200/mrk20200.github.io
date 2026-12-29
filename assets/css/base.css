@@ -1,7 +1,7 @@
 /* Base styles */
 :root {
     /* --side-padding: calc((100vw - 600px) / 2); */ /* Never use this hack again */
-    --content-width: min(600px, calc(100vw - 50px));
+    --content-width: min(600px, calc(100vw - 40px));
     --color-bg: black;
     --color-fg: white;
     --color-primary: #007DE4;
