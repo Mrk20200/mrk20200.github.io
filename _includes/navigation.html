@@ -1,13 +1,13 @@
 <header id="navbar">
-    <div class="content">
+    <nav>
         <a href="/" class="logo">
             <img src="/assets/images/logo_transparent.png" alt="Logo" fetchpriority="low" />
             <div><b>Mrk20200</b><span class="canhide">'s Website</span></div>
         </a>
-        <nav>
+        <div class="sections">
             {% for item in site.data.navigation %}
                 <a href="{{ item.link }}" class="{% if page.section == item.section %}current{% endif %} {% if item.canhide %}canhide{% endif %}">{{ item.name }}</a>
             {% endfor %}
-        </nav>
-    </div>
+        </div>
+    </nav>
 </header>
