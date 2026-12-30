@@ -15,16 +15,19 @@ section: "home"
     </p>
 </section>
 
+{% assign lastpost = site.posts.first %}
+{% if lastpost %}
 <section>
     <h2>Latest Blog Post</h2>
     <p>  
-        {% assign lastpost = site.posts.first %}
         <article>
             <h3><a href="{{ lastpost.url }}">{{ lastpost.title }}</a></h3>
             <div>Posted on {{ lastpost.date | date: "%B %e, %Y" }}</div>
         </article>
+        {{ lastpost.excerpt }}
     </p>
 </section>
+{% endif %}
 
 <section>
     <h2>My Socials</h2>
