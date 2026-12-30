@@ -1,4 +1,4 @@
 <figure>
-    <img src="{{ include.img }}" {% if include.alt %}alt="{{ include.alt }}" {% endif %}/>
+    <a href="{{ include.img }}"><img src="{{ include.img }}" {% if include.alt %}alt="{{ include.alt }}" {% endif %}/></a>
     {% if include.desc %}<figcaption>{{ include.desc }}</figcaption>{% endif %}
 </figure>
