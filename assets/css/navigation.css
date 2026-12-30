@@ -57,3 +57,12 @@ main:not(:has(> header)) {
         }
     }
 }
+
+/* Footer style */
+footer {
+    background: radial-gradient(at bottom, transparent calc(var(--content-width) / 2), var(--color-bg) 75%),
+                linear-gradient(to bottom, var(--color-bg), var(--color-secondary));
+    padding: 20px 0;
+    text-align: center;
+    display: block;
+}
