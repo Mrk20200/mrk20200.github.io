@@ -1,5 +1,5 @@
 domain: mrk20200.github.io
-url: https://mrk20200.github.io/
+url: https://mrk20200.github.io
 theme: null # Removes ~1.7 seconds from generation time
 plugins:
   - jekyll-feed
