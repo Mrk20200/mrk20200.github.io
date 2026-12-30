@@ -28,9 +28,9 @@ main header {
 section {
     width: var(--content-width);
     margin: 1em auto;
-    border-bottom: var(--color-secondary) solid 1px;
-    &:last-of-type {
-        border-bottom: 0;
+    border-top: var(--color-secondary) solid 1px;
+    &:first-of-type {
+        border-top: 0;
     }
 }
 
