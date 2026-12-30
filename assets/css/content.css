@@ -51,8 +51,10 @@ section figure {
         box-shadow: 0 0 1px var(--color-fg);
     }
     figcaption {
-        margin-top: 0.25lh;
+        margin-top: 0.5lh;
         text-align: center;
         font-style: italic;
+        font-size: small;
+        opacity: 0.6;
     }
 }
