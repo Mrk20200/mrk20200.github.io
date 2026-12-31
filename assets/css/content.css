@@ -1,5 +1,11 @@
 main {
     flex-grow: 1; /* Grow to push footer to bottom */
+    &:last-child { /* If no footer exists */
+        margin-bottom: 1.5lh;
+    }
+    &:not(:has(> header)) { /* If no page header exists */
+        margin-top: var(--navbar-height);
+    }
 }
 
 /* Page header/title style */
@@ -15,7 +21,7 @@ main header {
         font-size: 30pt;
         text-wrap: balance;
     }
-    * {
+    & > * {
         margin: 0 0 0.25em;
         width: var(--content-width);
         text-align: center;
