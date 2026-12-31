@@ -44,10 +44,10 @@ figure {
         box-shadow: 0 0 1px var(--color-fg);
     }
     figcaption {
+        color: color-mix(in oklab, var(--color-fg) 60%, var(--color-bg));
         margin-top: 0.5lh;
         text-align: center;
         font-style: italic;
         font-size: small;
-        opacity: 0.6;
     }
 }
