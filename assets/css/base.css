@@ -45,12 +45,12 @@ a {
 }
 
 h2 {
-    color: color-mix(var(--color-primary), var(--color-fg) 50%);
+    color: color-mix(in oklab, var(--color-primary), var(--color-fg) 50%);
 }
 
 h3 {
     margin-bottom: 0.25lh;
-    color: color-mix(var(--color-primary), var(--color-fg) 80%);
+    color: color-mix(in oklab, var(--color-primary), var(--color-fg) 80%);
 }
 
 table {
@@ -60,7 +60,7 @@ table {
         padding: 4px 6px;
     }
     tbody tr:nth-of-type(2n+1) {
-        background-color: alpha(from var(--color-secondary) / 50%);
+        background-color: color-mix(in srgb, var(--color-secondary) 50%, transparent);
     }
 }
 
@@ -71,7 +71,7 @@ dialog {
     outline: none;
     text-align: center;
     &::backdrop {
-        background-color: alpha(from var(--color-bg) / 50%);
+        background-color: color-mix(in srgb, var(--color-bg) 50%, transparent);
         backdrop-filter: blur(20px);
     }
 }

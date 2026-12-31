@@ -4,8 +4,8 @@ main {
 
 /* Page header/title style */
 main header {
-    background: radial-gradient(circle, transparent calc(var(--content-width) / 2), alpha(from var(--color-bg) / 60%)),
-                linear-gradient(to top left, var(--color-secondary), var(--color-primary));
+    background-image: radial-gradient(circle, transparent calc(var(--content-width) / 2), color-mix(in srgb, var(--color-bg) 60%, transparent)),
+                      linear-gradient(to top left, var(--color-secondary), var(--color-primary));
     display: flex;
     align-items: center;
     flex-direction: column;
