@@ -112,15 +112,14 @@ section: archive
 <script>
     document.querySelectorAll("a[data-parts]").forEach(element => {
         element.href = `#${element.dataset.name}`;
-        element.addEventListener("click", async e => {
-            e.preventDefault();
-            try {
-                await downloadParts(JSON.parse(e.target.dataset.parts), e.target.dataset.name);
-            } catch (error) {
-                alert(error);
-            }
-        });
+        element.addEventListener("click", triggerDownload);
     });
+
+    function triggerDownload(event) {
+        event.preventDefault();
+        let data = event.target.dataset;
+        downloadParts(JSON.parse(data.parts), data.name).catch(alert);
+    }
 
     async function downloadParts(parts, filename) {
         let overlay = document.querySelector("#downloadOverlay");
@@ -166,8 +165,6 @@ section: archive
         anchor.download = filename;
         anchor.click();
         overlay.close();
-        setTimeout(() => {
-            URL.revokeObjectURL(projectURI);
-        }, 10000);
+        setTimeout(URL.revokeObjectURL, 10000, projectURI);
     }
 </script>
