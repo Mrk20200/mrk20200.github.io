@@ -5,7 +5,7 @@ section: archive
 
 <!-- Page-specific styling -->
 <style>
-    :is(td, th) {
+    td, th {
         &:first-child {
             text-align: left;
         }
@@ -20,18 +20,22 @@ section: archive
     a[data-parts] {
         font-style: italic;
     }
+    label {
+        display: block;
+        margin-bottom: 0.125lh;
+    }
     progress {
+        /* How have progress bars not been standardized yet? */
         width: 200px;
-        height: 10px;
-        outline: 1px solid var(--color-fg);
-        outline-offset: 1px;
+        height: 14px;
+        padding: 1px;
+        border: 1px solid var(--color-fg);
         background-color: transparent;
+        box-sizing: border-box;
         &::-webkit-progress-bar {
             background-color: transparent;
         }
-        &::-webkit-progress-value {
-            background-color: var(--color-fg);
-        }
+        &::-webkit-progress-value,
         &::-moz-progress-bar {
             background-color: var(--color-fg);
         }
@@ -39,12 +43,7 @@ section: archive
 </style>
 
 <noscript>
-    <style>
-        a[data-parts] {
-            filter: grayscale(1);
-            pointer-events: none;
-        }
-    </style>
+    <style>a[data-parts] { color: gray; }</style>
 </noscript>
 
 <header>
@@ -100,13 +99,13 @@ section: archive
 
 <section>
     <p>
-        <i>*too large to store as a single file on GitHub, requires JavaScript to download. <noscript>Since JavaScript is disabled, the complete SB3 file cannot be downloaded from here. To download its SB3 file, open it using TurboWarp and export it from there.</noscript></i>
+        <i>*too large to store as a single complete file on GitHub, requires JavaScript. <noscript><strong>If you don't want to enable JavaScript, click Download, open the JSON file with <a href="https://desktop.turbowarp.org/">TurboWarp Desktop</a>, and then re-export it.</strong></noscript></i>
     </p>
 </section>
 
 <dialog closedby="none" id="downloadOverlay">
-    <div></div>
-    <progress value="0" max="2"></progress>
+    <label for="downloadProgress"></label>
+    <progress id="downloadProgress"></progress>
 </dialog>
 
 <!-- Script is only needed for projects that needed to be split into multiple files -->
@@ -126,7 +125,7 @@ section: archive
 
     async function downloadParts(parts, filename) {
         let overlay = document.querySelector("#downloadOverlay");
-        let text = overlay.querySelector("div");
+        let text = overlay.querySelector("label");
         let bar = overlay.querySelector("progress");
 
         text.innerText = "Starting download..."
@@ -143,10 +142,10 @@ section: archive
                 throw new Error(`Got HTTP code ${response.status} while fetching "${url}"`);
             }
 
-            let dataReader = response.body.getReader();
             let contentLength = response.headers.get("Content-Length");
             bar.max = contentLength * parts.length;
             bar.value = idx * contentLength;
+            let dataReader = response.body.getReader();
             while (true) {
                 const { done, value } = await dataReader.read();
                 if (done) {
