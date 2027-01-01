@@ -81,7 +81,7 @@ section: archive
                 <td>
                     {% capture url %}https://raw.githubusercontent.com/Mrk20200/scratch-archive/main/{{ version.file | uri_escape }}{% endcapture %}
                     <a href="https://turbowarp.org/fullscreen?project_url={{ url }}&project_title={{ project.name | uri_escape }}">Open</a> · 
-                    <a href="{{ url }}" {% if version.parts %}data-parts='{{ version.parts | jsonify }}' data-name="{{ version.file }}"{% endif %}>Download</a>
+                    <a href="{{ url }}" {% if version.parts %}data-parts="{{ version.parts | jsonify | escape }}" data-name="{{ version.file | split: '/' | last | replace: 'json', 'sb3' }}"{% endif %}>Download</a>
                 </td>
             </tr>
             {% endfor %}
@@ -111,7 +111,6 @@ section: archive
 <!-- Script is only needed for projects that needed to be split into multiple files -->
 <script>
     document.querySelectorAll("a[data-parts]").forEach(element => {
-        element.dataset.name = `${element.dataset.name.split("/").pop().split(".")[0]}.sb3`;
         element.href = `#${element.dataset.name}`;
         element.addEventListener("click", async e => {
             e.preventDefault();
